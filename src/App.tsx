@@ -6,22 +6,19 @@ import {
   ShieldCheck,
   Truck,
   CheckCircle2,
-  Wrench,
   Flame,
   X,
   Plus,
   Phone,
   MapPin,
-  Sparkles,
+  Tag,
 } from 'lucide-react';
 import { STORE_PRODUCTS } from './data/catalog';
 import { CartItem, StoreCategory, StoreProduct } from './types';
-import { PCBuilder } from './components/PCBuilder';
 import { CartDrawer } from './components/CartDrawer';
 
 const CATEGORIES: StoreCategory[] = [
   'ทั้งหมด',
-  'เซ็ตคอมประกอบ',
   'การ์ดจอ (GPU)',
   'ซีพียู (CPU)',
   'โน้ตบุ๊กมือสอง',
@@ -39,7 +36,6 @@ function formatTHB(n: number) {
 }
 
 export function App() {
-  const [view, setView] = useState<'shop' | 'builder'>('shop');
   const [selectedCategory, setSelectedCategory] = useState<StoreCategory>('ทั้งหมด');
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -67,18 +63,13 @@ export function App() {
     });
   };
 
-  const addBundleToCart = (items: StoreProduct[]) => {
-    items.forEach((item) => addToCart(item));
-    setCartOpen(true);
-  };
-
   const totalCartCount = cart.reduce((s, i) => s + i.qty, 0);
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white flex flex-col">
       {/* Top Promo Strip */}
       <div className="bg-red-600 text-white text-xs font-medium py-1.5 px-4 text-center">
-        COMSMART — คอมพิวเตอร์มือสองสภาพนางฟ้า เทสผ่าน 100% ทุกชิ้น • ส่งด่วนทั่วไทย / นัดรับหน้าร้านได้ทุกวัน
+        COMSMART — สินค้าคอมพิวเตอร์มือสองสภาพนางฟ้า เทสผ่าน 100% ทุกชิ้น • ส่งด่วนทั่วไทย / นัดรับหน้าร้านได้ทุกวัน
       </div>
 
       {/* Main Header */}
@@ -86,10 +77,7 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
           {/* Logo */}
           <button
-            onClick={() => {
-              setView('shop');
-              setSelectedCategory('ทั้งหมด');
-            }}
+            onClick={() => setSelectedCategory('ทั้งหมด')}
             className="flex items-center gap-3 text-left cursor-pointer shrink-0"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-700 flex items-center justify-center shadow-lg shadow-red-600/30">
@@ -100,7 +88,7 @@ export function App() {
                 COM<span className="text-red-500">SMART</span>
               </div>
               <div className="text-[11px] text-neutral-400 hidden sm:block">
-                ร้านคอมพิวเตอร์ครบวงจร
+                ร้านคอมพิวเตอร์มือสองครบวงจร
               </div>
             </div>
           </button>
@@ -111,35 +99,20 @@ export function App() {
             <input
               type="text"
               value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                if (view !== 'shop') setView('shop');
-              }}
+              onChange={(e) => setSearch(e.target.value)}
               placeholder="ค้นหาสินค้า, การ์ดจอ RTX, Ryzen, MacBook, จอ..."
               className="w-full pl-11 pr-4 py-2.5 rounded-full bg-neutral-900 border border-neutral-700 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500"
             />
           </div>
 
-          {/* Right Actions */}
+          {/* Cart Button */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              onClick={() => setView(view === 'builder' ? 'shop' : 'builder')}
-              className={`hidden md:flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors cursor-pointer ${
-                view === 'builder'
-                  ? 'bg-red-600 border-red-500 text-white'
-                  : 'bg-neutral-900 border-neutral-700 text-white hover:border-red-500'
-              }`}
-            >
-              <Wrench className="w-4 h-4 text-red-400" />
-              จัดสเปคคอม
-            </button>
-
             <button
               onClick={() => setCartOpen(true)}
               className="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition-colors cursor-pointer"
             >
               <ShoppingCart className="w-4 h-4" />
-              <span className="hidden sm:inline">ตะกร้า</span>
+              <span className="hidden sm:inline">ตะกร้าสินค้า</span>
               {totalCartCount > 0 && (
                 <span className="px-2 py-0.5 rounded-full bg-white text-red-600 text-xs font-mono-num font-bold">
                   {totalCartCount}
@@ -152,14 +125,11 @@ export function App() {
         {/* Category Nav Bar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto pb-3">
           {CATEGORIES.map((cat) => {
-            const active = view === 'shop' && selectedCategory === cat;
+            const active = selectedCategory === cat;
             return (
               <button
                 key={cat}
-                onClick={() => {
-                  setView('shop');
-                  setSelectedCategory(cat);
-                }}
+                onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active
                     ? 'bg-red-600 text-white'
@@ -170,191 +140,170 @@ export function App() {
               </button>
             );
           })}
-          <button
-            onClick={() => setView('builder')}
-            className={`md:hidden px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer ${
-              view === 'builder'
-                ? 'bg-red-600 text-white'
-                : 'bg-neutral-900 text-red-400'
-            }`}
-          >
-            จัดสเปคคอม
-          </button>
         </div>
       </header>
 
       {/* Main Content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
-        {view === 'builder' ? (
-          <PCBuilder products={STORE_PRODUCTS} onAddBundleToCart={addBundleToCart} />
-        ) : (
-          <>
-            {/* Hero Banner */}
-            {selectedCategory === 'ทั้งหมด' && !search && (
-              <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-black via-neutral-900 to-red-950/60 border border-neutral-800 p-8 sm:p-12">
-                <div className="max-w-2xl space-y-4">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-semibold">
-                    <Flame className="w-3.5 h-3.5 text-red-500" />
-                    โปรโมชันคอมพิวเตอร์มือสองคัดเกรด 2026
-                  </div>
-                  <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-                    COM<span className="text-red-500">SMART</span> ศูนย์รวมคอมมือสอง
-                    <br />
-                    <span className="text-neutral-300 text-2xl sm:text-3xl font-semibold">
-                      สภาพนางฟ้า คุ้มค่าทุกสเปค
-                    </span>
-                  </h1>
-                  <p className="text-sm sm:text-base text-neutral-400">
-                    คัดเฉพาะสินค้าคุณภาพดี ผ่านการเทส 100% ทุกชิ้น มีประกันศูนย์และประกันร้านชัดเจน พร้อมบริการจัดสเปคคอมตามงบ
-                  </p>
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <button
-                      onClick={() => setSelectedCategory('เซ็ตคอมประกอบ')}
-                      className="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors cursor-pointer"
-                    >
-                      ดูเซ็ตคอมประกอบยอดนิยม
-                    </button>
-                    <button
-                      onClick={() => setView('builder')}
-                      className="px-6 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-sm flex items-center gap-2 transition-colors cursor-pointer"
-                    >
-                      <Sparkles className="w-4 h-4 text-red-600" />
-                      จัดสเปคคอมด้วยตัวเอง
-                    </button>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {/* Trust Strip */}
-            <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {[
-                { icon: CheckCircle2, title: 'เทสผ่าน 100% ทุกชิ้น', sub: 'ตรวจเช็คอย่างละเอียดก่อนส่ง' },
-                { icon: ShieldCheck, title: 'มีประกันชัดเจน', sub: 'ประกันศูนย์ไทย & ประกันร้าน 30 วัน' },
-                { icon: Truck, title: 'ส่งด่วนทั่วไทย', sub: 'แพ็คกันกระแทกอย่างดี มีเก็บปลายทาง' },
-                { icon: Wrench, title: 'ปรึกษาจัดสเปคฟรี', sub: 'แนะนำสเปคตามงบและเกมที่เล่น' },
-              ].map(({ icon: Icon, title, sub }) => (
-                <div
-                  key={title}
-                  className="p-4 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center gap-3"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-red-500" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-white">{title}</div>
-                    <div className="text-xs text-neutral-400">{sub}</div>
-                  </div>
-                </div>
-              ))}
-            </section>
-
-            {/* Product Grid */}
-            <section className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <span className="w-1.5 h-6 rounded-full bg-red-600 inline-block" />
-                  {selectedCategory === 'ทั้งหมด' ? 'สินค้าแนะนำทั้งหมด' : selectedCategory}
-                  <span className="text-sm font-normal text-neutral-400">
-                    ({filteredProducts.length} รายการ)
-                  </span>
-                </h2>
+        {/* Hero Banner */}
+        {selectedCategory === 'ทั้งหมด' && !search && (
+          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-black via-neutral-900 to-red-950/60 border border-neutral-800 p-8 sm:p-12">
+            <div className="max-w-2xl space-y-4">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-semibold">
+                <Flame className="w-3.5 h-3.5 text-red-500" />
+                สินค้าคอมพิวเตอร์มือสองคัดเกรด 2026
               </div>
+              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+                COM<span className="text-red-500">SMART</span> ศูนย์รวมคอมมือสอง
+                <br />
+                <span className="text-neutral-300 text-2xl sm:text-3xl font-semibold">
+                  สภาพนางฟ้า ราคาคุ้มค่าทุกชิ้น
+                </span>
+              </h1>
+              <p className="text-sm sm:text-base text-neutral-400">
+                คัดเฉพาะอุปกรณ์คอมพิวเตอร์และการ์ดจอมือสองคุณภาพดี ผ่านการเทส 100% ทุกชิ้น มีประกันศูนย์และประกันร้านชัดเจน พร้อมจัดส่งด่วนทั่วประเทศ
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  onClick={() => setSelectedCategory('การ์ดจอ (GPU)')}
+                  className="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition-colors cursor-pointer"
+                >
+                  ดูการ์ดจอมือสอง
+                </button>
+                <button
+                  onClick={() => setSelectedCategory('โน้ตบุ๊กมือสอง')}
+                  className="px-6 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-sm transition-colors cursor-pointer"
+                >
+                  ดูโน้ตบุ๊กมือสอง
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
 
-              {filteredProducts.length === 0 ? (
-                <div className="py-16 text-center text-neutral-500 bg-neutral-900/50 border border-neutral-800 rounded-2xl">
-                  ไม่พบสินค้าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {filteredProducts.map((p) => {
-                    const discountPct = Math.round(
-                      ((p.normalPrice - p.salePrice) / p.normalPrice) * 100
-                    );
-                    return (
-                      <div
-                        key={p.id}
-                        onClick={() => setDetailProduct(p)}
-                        className="group bg-neutral-900 border border-neutral-800 hover:border-red-500/70 rounded-2xl p-4 flex flex-col justify-between transition-all cursor-pointer"
-                      >
-                        <div className="space-y-3">
-                          {/* Top Badges */}
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-neutral-800 text-neutral-300 border border-neutral-700">
-                              {p.category}
-                            </span>
-                            {p.badge ? (
-                              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-red-600 text-white font-semibold">
-                                {p.badge}
-                              </span>
-                            ) : (
-                              <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                {p.condition}
-                              </span>
-                            )}
-                          </div>
+        {/* Trust Strip */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { icon: CheckCircle2, title: 'เทสผ่าน 100% ทุกชิ้น', sub: 'ตรวจเช็คอย่างละเอียดก่อนส่ง' },
+            { icon: ShieldCheck, title: 'มีประกันชัดเจน', sub: 'ประกันศูนย์ไทย & ประกันร้าน 30 วัน' },
+            { icon: Truck, title: 'ส่งด่วนทั่วไทย', sub: 'แพ็คกันกระแทกอย่างดี มีเก็บปลายทาง' },
+            { icon: Tag, title: 'ราคาคุ้มค่าที่สุด', sub: 'สินค้าคัดสภาพสวย ตรงปกทุกชิ้น' },
+          ].map(({ icon: Icon, title, sub }) => (
+            <div
+              key={title}
+              className="p-4 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex items-center gap-3"
+            >
+              <div className="w-10 h-10 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5 text-red-500" />
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-white">{title}</div>
+                <div className="text-xs text-neutral-400">{sub}</div>
+              </div>
+            </div>
+          ))}
+        </section>
 
-                          {/* Product Icon / Visual Box */}
-                          <div className="h-32 rounded-xl bg-gradient-to-br from-black to-neutral-800/70 border border-neutral-800 flex flex-col items-center justify-center p-3 text-center group-hover:border-red-500/30 transition-colors">
-                            <Cpu className="w-10 h-10 text-red-500/80 mb-1.5 group-hover:scale-110 transition-transform" />
-                            <span className="text-[11px] font-mono-num text-neutral-400">
-                              {p.brand} • {p.sku}
-                            </span>
-                          </div>
+        {/* Product Grid */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+              <span className="w-1.5 h-6 rounded-full bg-red-600 inline-block" />
+              {selectedCategory === 'ทั้งหมด' ? 'สินค้าทั้งหมดในร้าน' : selectedCategory}
+              <span className="text-sm font-normal text-neutral-400">
+                ({filteredProducts.length} รายการ)
+              </span>
+            </h2>
+          </div>
 
-                          {/* Title & Specs */}
-                          <div>
-                            <h3 className="font-bold text-sm text-white line-clamp-2 group-hover:text-red-400 transition-colors">
-                              {p.name}
-                            </h3>
-                            <p className="text-xs text-neutral-400 line-clamp-2 mt-1">{p.specs}</p>
-                            <div className="text-[11px] text-emerald-400 mt-1.5 flex items-center gap-1">
-                              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                              <span className="truncate">{p.warranty}</span>
-                            </div>
-                          </div>
-                        </div>
+          {filteredProducts.length === 0 ? (
+            <div className="py-16 text-center text-neutral-500 bg-neutral-900/50 border border-neutral-800 rounded-2xl">
+              ไม่พบสินค้าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {filteredProducts.map((p) => {
+                const discountPct = Math.round(
+                  ((p.normalPrice - p.salePrice) / p.normalPrice) * 100
+                );
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => setDetailProduct(p)}
+                    className="group bg-neutral-900 border border-neutral-800 hover:border-red-500/70 rounded-2xl p-4 flex flex-col justify-between transition-all cursor-pointer"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] px-2.5 py-0.5 rounded-md bg-neutral-800 text-neutral-300 border border-neutral-700">
+                          {p.category}
+                        </span>
+                        {p.badge ? (
+                          <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-red-600 text-white font-semibold">
+                            {p.badge}
+                          </span>
+                        ) : (
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            {p.condition}
+                          </span>
+                        )}
+                      </div>
 
-                        {/* Price & Add to Cart */}
-                        <div className="pt-4 mt-4 border-t border-neutral-800 space-y-3">
-                          <div className="flex items-baseline justify-between">
-                            <div>
-                              {p.normalPrice > p.salePrice && (
-                                <div className="text-xs text-neutral-500 line-through font-mono-num">
-                                  {formatTHB(p.normalPrice)}
-                                </div>
-                              )}
-                              <div className="text-xl font-bold font-mono-num text-red-500">
-                                {formatTHB(p.salePrice)}
-                              </div>
-                            </div>
-                            {discountPct > 0 && (
-                              <span className="text-xs font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-500/30">
-                                -{discountPct}%
-                              </span>
-                            )}
-                          </div>
+                      <div className="h-32 rounded-xl bg-gradient-to-br from-black to-neutral-800/70 border border-neutral-800 flex flex-col items-center justify-center p-3 text-center group-hover:border-red-500/30 transition-colors">
+                        <Cpu className="w-10 h-10 text-red-500/80 mb-1.5 group-hover:scale-110 transition-transform" />
+                        <span className="text-[11px] font-mono-num text-neutral-400">
+                          {p.brand} • {p.sku}
+                        </span>
+                      </div>
 
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              addToCart(p);
-                            }}
-                            className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                          >
-                            <Plus className="w-4 h-4" />
-                            ใส่ตะกร้า
-                          </button>
+                      <div>
+                        <h3 className="font-bold text-sm text-white line-clamp-2 group-hover:text-red-400 transition-colors">
+                          {p.name}
+                        </h3>
+                        <p className="text-xs text-neutral-400 line-clamp-2 mt-1">{p.specs}</p>
+                        <div className="text-[11px] text-emerald-400 mt-1.5 flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{p.warranty}</span>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          </>
-        )}
+                    </div>
+
+                    <div className="pt-4 mt-4 border-t border-neutral-800 space-y-3">
+                      <div className="flex items-baseline justify-between">
+                        <div>
+                          {p.normalPrice > p.salePrice && (
+                            <div className="text-xs text-neutral-500 line-through font-mono-num">
+                              {formatTHB(p.normalPrice)}
+                            </div>
+                          )}
+                          <div className="text-xl font-bold font-mono-num text-red-500">
+                            {formatTHB(p.salePrice)}
+                          </div>
+                        </div>
+                        {discountPct > 0 && (
+                          <span className="text-xs font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-500/30">
+                            -{discountPct}%
+                          </span>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          addToCart(p);
+                        }}
+                        className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4" />
+                        ใส่ตะกร้า
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
       </main>
 
       {/* Footer */}
@@ -365,7 +314,7 @@ export function App() {
               COM<span className="text-red-500">SMART</span>
             </div>
             <p className="text-xs text-neutral-400 mt-1.5">
-              ศูนย์รวมคอมพิวเตอร์มือสองสภาพนางฟ้า การ์ดจอ ซีพียู โน้ตบุ๊ก และบริการจัดสเปคคอมครบวงจร
+              ศูนย์รวมคอมพิวเตอร์มือสองสภาพนางฟ้า การ์ดจอ ซีพียู โน้ตบุ๊ก จอมอนิเตอร์ และอุปกรณ์เกมมิ่งเกียร์
             </p>
           </div>
           <div className="space-y-1.5 text-xs text-neutral-400">
