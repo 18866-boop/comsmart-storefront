@@ -147,7 +147,7 @@ export function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
         {/* Hero Banner */}
         {selectedCategory === 'ทั้งหมด' && !search && (
-          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-black via-neutral-900 to-red-950/60 border border-neutral-800 p-8 sm:p-12">
+          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-black via-neutral-900 to-red-950/60 border border-neutral-800 p-8 sm:p-12 animate-fade-up">
             <div className="max-w-2xl space-y-4">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-semibold">
                 <Flame className="w-3.5 h-3.5 text-red-500" />
@@ -230,7 +230,7 @@ export function App() {
                   <div
                     key={p.id}
                     onClick={() => setDetailProduct(p)}
-                    className="group bg-neutral-900 border border-neutral-800 hover:border-red-500/70 rounded-2xl p-4 flex flex-col justify-between transition-all cursor-pointer"
+                    className="group bg-neutral-900 border border-neutral-800 hover:border-red-500/70 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-red-600/10 cursor-pointer animate-fade-up"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -340,7 +340,7 @@ export function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-neutral-900 border border-neutral-700 rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+            className="w-full max-w-2xl bg-neutral-900 border border-neutral-700 rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col animate-modal-in"
           >
             <div className="px-6 py-4 border-b border-neutral-800 bg-black flex items-start justify-between gap-4">
               <div>

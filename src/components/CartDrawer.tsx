@@ -50,7 +50,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm" onClick={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-neutral-950 border-l border-neutral-800 h-full flex flex-col shadow-2xl"
+        className="w-full max-w-lg bg-neutral-950 border-l border-neutral-800 h-full flex flex-col shadow-2xl animate-drawer-in"
       >
         <div className="px-6 py-4 border-b border-neutral-800 flex items-center justify-between bg-black">
           <h2 className="text-lg font-bold text-white">
