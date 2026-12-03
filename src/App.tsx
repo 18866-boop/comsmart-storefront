@@ -74,7 +74,7 @@ export function App() {
 
       {/* Main Header */}
       <header className="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-18 flex items-center justify-between gap-4">
           {/* Logo */}
           <button
             onClick={() => setSelectedCategory('ทั้งหมด')}
@@ -123,7 +123,7 @@ export function App() {
         </div>
 
         {/* Category Nav Bar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto pb-3">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center gap-1.5 overflow-x-auto pb-3">
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
             return (
@@ -144,7 +144,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-6 space-y-8">
         {/* Hero Banner */}
         {selectedCategory === 'ทั้งหมด' && !search && (
           <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-black via-neutral-900 to-red-950/60 border border-neutral-800 p-8 sm:p-12 animate-fade-up">
@@ -221,7 +221,7 @@ export function App() {
               ไม่พบสินค้าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
               {filteredProducts.map((p) => {
                 const discountPct = Math.round(
                   ((p.normalPrice - p.salePrice) / p.normalPrice) * 100
@@ -308,7 +308,7 @@ export function App() {
 
       {/* Footer */}
       <footer className="border-t border-neutral-800 bg-black mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
           <div>
             <div className="font-bold text-lg text-white">
               COM<span className="text-red-500">SMART</span>
