@@ -3,6 +3,8 @@
 @layer base {
   body {
     font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f7f7f8;
+    color: #111111;
   }
 
   .font-mono-num {
@@ -25,7 +27,7 @@
 @keyframes modalPopIn {
   from {
     opacity: 0;
-    transform: scale(0.94) translateY(8px);
+    transform: scale(0.95) translateY(8px);
   }
   to {
     opacity: 1;
@@ -56,14 +58,10 @@
   animation: drawerSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 9999px;
+.crimson-hero-bg {
+  background-color: #1C080D;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(169, 39, 67, 0.45), transparent 42%),
+    radial-gradient(circle at 85% 70%, rgba(112, 21, 43, 0.55), transparent 48%),
+    linear-gradient(135deg, #1C080D 0%, #400D18 55%, #140509 100%);
 }
